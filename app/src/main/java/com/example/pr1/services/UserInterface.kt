@@ -10,7 +10,5 @@ interface UserInterface {
     @GET("users")
     suspend fun getAllUsers(): UsersResponse
 
-    // Добавляем этот метод:
-    @POST("products/add")
-    suspend fun addProduct(@Body product: Product): Product
+
 }

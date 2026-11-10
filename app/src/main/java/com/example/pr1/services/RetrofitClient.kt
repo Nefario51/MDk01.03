@@ -27,4 +27,7 @@ object RetrofitClient {
         .build()
 
     val userApi: UserInterface = retrofit.create(UserInterface::class.java)
+    val proApi: ProductInterface = retrofit.create(ProductInterface::class.java)
+
+    val recipeApi: RecipeInterface = retrofit.create(RecipeInterface::class.java)
 }
