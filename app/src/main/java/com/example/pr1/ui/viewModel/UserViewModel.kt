@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.pr1.data.Product
+import com.example.pr1.data.User
 import com.example.pr1.services.RetrofitClient
 import kotlinx.coroutines.launch
 
@@ -26,6 +27,24 @@ class UserViewModel : ViewModel() {
             }
         }
     }
+
+
+    fun deleteUser(id: Int) {
+        viewModelScope.launch {
+            try {
+                val deletedUser: User = RetrofitClient.userApi.deleteUserBuId(id)
+                Log.d("API_DELETE_SUCCESS", "Пользователь успешно удален!")
+                Log.d("API_DELETE_SUCCESS", "ID: ${deletedUser.id}")
+                Log.d("API_DELETE_SUCCESS", "Имя: ${deletedUser.firstName} ${deletedUser.lastName}")
+                Log.d("API_DELETE_SUCCESS", "Пользователь удалён: ${deletedUser.isDeleted}")
+                Log.d("API_DELETE_SUCCESS", "Дата удаления: ${deletedUser.deletedOn}")
+
+            } catch (e: Exception) {
+                Log.e("API_DELETE_ERROR", "Ошибка: ${e.message}", e)
+            }
+        }
+    }
+
 
 
 }

@@ -21,13 +21,25 @@ object RetrofitClient {
         .build()
 
     var retrofit: Retrofit = Retrofit.Builder()
-        .baseUrl("https://dummyjson.com/")
+        .baseUrl("https://dummyjson.com")
         .client(okHttpClient)
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+
+    private val localOkHttpClient = OkHttpClient.Builder()
+        .addInterceptor(loggingInterceptor)
+        .build()
+
+    private val localRetrofit: Retrofit = Retrofit.Builder()
+        .baseUrl("http://10.207.106.59:8090/api/collections/")
+        .client(localOkHttpClient)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 
     val userApi: UserInterface = retrofit.create(UserInterface::class.java)
     val proApi: ProductInterface = retrofit.create(ProductInterface::class.java)
-
     val recipeApi: RecipeInterface = retrofit.create(RecipeInterface::class.java)
+
+    // Новый API для получения списка товаров с локального сервера
+    val localProApi: ProductInterface = localRetrofit.create(ProductInterface::class.java)
 }
