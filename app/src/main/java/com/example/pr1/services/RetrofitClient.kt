@@ -13,7 +13,7 @@ object RetrofitClient {
         level = HttpLoggingInterceptor.Level.BODY
     }
 
-    private val appProxy = Proxy(Proxy.Type.HTTP, InetSocketAddress("10.207.106.59", 3128))
+    private val appProxy = Proxy(Proxy.Type.HTTP, InetSocketAddress("10.207.106.59", 8080 ))
 
     val okHttpClient = OkHttpClient.Builder()
         .addInterceptor(loggingInterceptor)
@@ -40,6 +40,6 @@ object RetrofitClient {
     val proApi: ProductInterface = retrofit.create(ProductInterface::class.java)
     val recipeApi: RecipeInterface = retrofit.create(RecipeInterface::class.java)
 
-    // Новый API для получения списка товаров с локального сервера
     val localProApi: ProductInterface = localRetrofit.create(ProductInterface::class.java)
+    val localUserApi: UserInterface = localRetrofit.create(UserInterface::class.java)
 }
